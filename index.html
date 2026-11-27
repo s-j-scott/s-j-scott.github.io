@@ -83,11 +83,13 @@ dt {/* Descriptive term in a descriptive list */
 }
 
 .navbar  {
+   position: relative;
    display: grid;
    grid-template-columns: 0.2fr auto 1fr;
-   margin: 0 auto; padding: 0; height: var(--nav-height);
+   margin: 0 auto; 
+   padding: 0; 
+   height: var(--nav-height);
    width: 90%;
-   height: 50px;
    align-items: center;
    box-sizing: border-box;
    
@@ -128,7 +130,6 @@ dt {/* Descriptive term in a descriptive list */
 }
 
 
-
 /* Mobile menu toggle button*/
 .menu-toggle .bar {
    width: 25px;
@@ -159,13 +160,13 @@ dt {/* Descriptive term in a descriptive list */
    padding: 16px 20%;
    color: var(--text-light);
    text-align: justify;
-   margin-top: .5em;
+   margin-top: 0;
    }
 /* Alternating colours between content rows */
-.row:nth-of-type(even){
+.row:nth-child(even){
   background-color: var(--cell1-colour);
 }
-.row:nth-of-type(odd){
+.row:nth-child(odd){
   background-color: var(--text-dark);
 }
 h2{
@@ -191,6 +192,9 @@ h1 {
   clear: both;
 }
 
+
+
+
 /* Responsive layout - when the screen is less than 1000px wide,  */
 @media screen and (max-width: 1000px) {
    /* Collapsable nav bar */
@@ -201,22 +205,26 @@ h1 {
       margin: 0;
       width: 100%;
       position: absolute;
-      top: 80px;
+      top: 100%;
       left: -100%;
       opacity: 0;
       transition: all 0.5s ease;
+      pointer-events: none;
    }
    .nav-menu.active {
       background: var(--highlight-colour);
       left: 0;
       opacity: 1;
       transition: all 0.5s ease;
+      pointer-events: auto;
    }
    .nav-links{
+      display: block;
       text-align: center;
-      line-height: 60px;
+      line-height: 80px;
       width: 100%;
       display: table;
+      padding: 0; /*  */
    }
    .nav-links:hover {
       transition: all 0.4s ease-out;
@@ -226,8 +234,10 @@ h1 {
    }
    #mobile-menu {
       position: absolute;
-      top: 20%;
-      right: 5%;
+      top: calc(var(--nav-height)*0.18); /* Position of toggle menu in mobile mode*/
+      right: 0%;
+      /* transform: translateY(-50%); */
+      /* z-index: 1001; */
       transform: translate(5%,20%);
    }
    .menu-toggle .bar {
@@ -253,12 +263,13 @@ h1 {
   .column {   
     width: 100%;
     display: block;
-    margin-bottom: 20px;
+    margin-bottom: 0px;
   }
   .row{
      padding: 8px 5%
   }
-}
+} 
+
 
 
 .activity-list {
